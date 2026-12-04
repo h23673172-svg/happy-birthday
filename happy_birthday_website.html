@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#160d2b">
+<title>Happy Birthday, Happy! 🎂</title>
+<style>
+:root{--pink:#ff75b5;--gold:#ffd77a;--ink:#160d2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#fff;background:radial-gradient(circle at 50% 0,#543078 0,#21143c 42%,#100b20 100%);min-height:100vh;overflow-x:hidden;text-align:center}
+main{width:min(920px,92%);margin:auto;padding:28px 0 60px;position:relative;z-index:1}
+.tag{letter-spacing:.18em;text-transform:uppercase;font-size:.75rem;color:var(--gold)}
+h1{font-size:clamp(2.8rem,10vw,6rem);line-height:1.02;margin:14px 0;color:#fff;text-shadow:0 0 28px #ff75b588}
+h1 span{color:var(--pink)}
+.subtitle{font-size:clamp(1rem,3vw,1.25rem);color:#f2e8ff}
+.panel{background:#ffffff12;border:1px solid #ffffff30;backdrop-filter:blur(12px);border-radius:24px;padding:22px;margin:22px 0;box-shadow:0 18px 60px #0003}
+button,.file-label{border:0;border-radius:999px;padding:13px 22px;font-size:1rem;font-weight:750;cursor:pointer;background:linear-gradient(100deg,#ff79b9,#ffc978);color:#31143a;box-shadow:0 8px 25px #ff75b544;margin:7px}
+button.secondary{background:#ffffff18;color:#fff;border:1px solid #ffffff55;box-shadow:none}
+#surprise{display:none;font-size:1.12rem;line-height:1.7;color:#fff2fb}
+.cake{font-size:clamp(5rem,18vw,9rem);margin:10px;animation:bob 2s ease-in-out infinite;filter:drop-shadow(0 12px 16px #0005)}
+@keyframes bob{50%{transform:translateY(-12px) rotate(2deg)}}
+.countdown{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:16px 0}
+.countdown div{background:#ffffff16;border:1px solid #ffffff25;border-radius:16px;padding:12px;min-width:72px}
+.countdown strong{display:block;font-size:1.6rem;color:var(--gold)}
+.countdown small{color:#e8d9fa}
+input[type=date],input[type=file]{max-width:100%;margin:8px;color:#fff}
+input[type=date]{background:#ffffff18;border:1px solid #ffffff55;border-radius:10px;padding:10px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:16px}
+.gallery img{width:100%;height:180px;object-fit:cover;border-radius:15px;border:2px solid #ffffff35}
+.hint{font-size:.86rem;color:#d9cce9}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:5}
+footer{color:#cbbbdc;font-size:.85rem;margin-top:28px}
+.sparkle{position:fixed;top:-30px;z-index:0;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.2}}
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<main>
+  <div class="tag">A little celebration made just for you</div>
+  <h1>Happy Birthday,<br><span>Happy!</span> 🎉</h1>
+  <p class="subtitle">To the sweetest sister — today is all about you. 💖</p>
+
+  <section class="panel">
+    <div class="cake" aria-label="birthday cake">🎂</div>
+    <p class="subtitle">Make a wish, take a deep breath, and get ready for your surprise!</p>
+    <button id="surpriseBtn">🎁 Open Your Surprise</button>
+    <div id="surprise">
+      <h2>🌷 Dear Happy, 🌷</h2>
+      <p>You make life brighter just by being you. May your days be filled with laughter, beautiful memories, exciting adventures, and all the happiness your heart can hold.</p>
+      <p>Thank you for being an amazing sister. Keep shining — you deserve the very best! 💕</p>
+      <div style="font-size:2rem">💗 🦋 🌸 ✨</div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>⏳ Birthday Countdown</h2>
+    <p class="hint">Choose the birthday date to start the countdown. It automatically counts down to the next occurrence.</p>
+    <label for="birthday">Birthday date: </label><input id="birthday" type="date">
+    <div class="countdown" id="timer">
+      <div><strong>--</strong><small>Days</small></div><div><strong>--</strong><small>Hours</small></div><div><strong>--</strong><small>Minutes</small></div><div><strong>--</strong><small>Seconds</small></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>📸 Our Beautiful Memories</h2>
+    <p class="hint">Add your favourite photos from your phone. They appear here on this device.</p>
+    <label class="file-label" for="photos">＋ Add photos</label>
+    <input id="photos" type="file" accept="image/*" multiple hidden>
+    <div class="gallery" id="gallery"><p class="hint">Your photo memories will appear here 💞</p></div>
+  </section>
+
+  <section class="panel">
+    <h2>🎶 Add a favourite song</h2>
+    <p class="hint">Choose an audio file from your device. Browsers require a tap before music can play.</p>
+    <input id="musicFile" type="file" accept="audio/*">
+    <br><button class="secondary" id="musicBtn">▶ Play / Pause music</button>
+    <audio id="music" loop></audio>
+  </section>
+
+  <button class="secondary" id="fireworksBtn">🎆 Celebrate with fireworks</button>
+  <p class="hint">Tip: Open the surprise, add photos, choose a birthday date and your favourite song.</p>
+  <footer>Made with love for Happy 💖</footer>
+</main>
+<script>
+const surpriseBtn=document.getElementById('surpriseBtn');
+surpriseBtn.addEventListener('click',()=>{
+  const s=document.getElementById('surprise');s.style.display='block';
+  surpriseBtn.textContent='💖 Surprise opened!';
+  burst(150);
+});
+const dateInput=document.getElementById('birthday'),timer=document.getElementById('timer');
+function updateCountdown(){
+  if(!dateInput.value){return}
+  const [y,m,d]=dateInput.value.split('-').map(Number),now=new Date();
+  let target=new Date(now.getFullYear(),m-1,d,0,0,0);
+  if(target<=now)target=new Date(now.getFullYear()+1,m-1,d,0,0,0);
+  let diff=Math.max(0,target-now);
+  const vals=[Math.floor(diff/86400000),Math.floor(diff/3600000)%24,Math.floor(diff/60000)%60,Math.floor(diff/1000)%60];
+  const labels=['Days','Hours','Minutes','Seconds'];
+  timer.innerHTML=vals.map((v,i)=>`<div><strong>${v}</strong><small>${labels[i]}</small></div>`).join('');
+}
+dateInput.addEventListener('change',updateCountdown);setInterval(updateCountdown,1000);
+document.getElementById('photos').addEventListener('change',e=>{
+ const g=document.getElementById('gallery');g.innerHTML='';
+ [...e.target.files].forEach(file=>{const img=document.createElement('img');img.alt='Birthday memory';img.src=URL.createObjectURL(file);g.appendChild(img)});
+});
+const music=document.getElementById('music');
+document.getElementById('musicFile').addEventListener('change',e=>{
+ if(e.target.files[0]){music.src=URL.createObjectURL(e.target.files[0]);music.load()}
+});
+document.getElementById('musicBtn').addEventListener('click',async()=>{
+ if(!music.src){alert('Please choose a music file first.');return}
+ if(music.paused){try{await music.play()}catch(e){alert('Could not play this audio file. Please choose another one.')}}else music.pause();
+});
+function burst(count=90){
+ const canvas=document.getElementById('confetti'),ctx=canvas.getContext('2d');
+ canvas.width=innerWidth;canvas.height=innerHeight;
+ const bits=Array.from({length:count},()=>({x:Math.random()*canvas.width,y:Math.random()*canvas.height*.55,vx:(Math.random()-.5)*7,vy:Math.random()*-7-2,g:.12+Math.random()*.12,r:2+Math.random()*4,life:90+Math.random()*50,h:Math.random()*360}));
+ let frame=0;
+ function draw(){ctx.clearRect(0,0,canvas.width,canvas.height);bits.forEach(b=>{b.x+=b.vx;b.y+=b.vy;b.vy+=b.g;b.life--;ctx.fillStyle=`hsl(${b.h},95%,70%)`;ctx.fillRect(b.x,b.y,b.r,b.r*1.8)});if(frame++<150)requestAnimationFrame(draw);else ctx.clearRect(0,0,canvas.width,canvas.height)}
+ draw();
+}
+document.getElementById('fireworksBtn').addEventListener('click',()=>{burst(220);});
+setInterval(()=>{if(Math.random()>.55){const s=document.createElement('div');s.className='sparkle';s.textContent=['✨','💖','⭐','🌸'][Math.floor(Math.random()*4)];s.style.left=Math.random()*100+'vw';s.style.animationDuration=(5+Math.random()*5)+'s';s.style.fontSize=(14+Math.random()*18)+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),11000)}},800);
+</script>
+</body>
+</html>
